@@ -1,6 +1,6 @@
 {
   "name": "tradeback",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Evolve your Pokémon by trade, right in your browser.",
   "type": "module",
