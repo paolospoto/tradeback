@@ -151,6 +151,20 @@ test.describe("editor flow", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  test("shows the evolved sprite without the silhouette once the animation ends", async ({ page }) => {
+    await page.goto("/");
+    await page.getByTestId("save-input").setInputFiles(join(FIXTURES, "platinum-demo.sav"));
+    await page.getByTestId("slot-party-0").click();
+    await page.getByTestId("evolve-button").click();
+
+    const animation = page.getByTestId("evolution-animation");
+    const sprite = page.getByTestId("evolved-sprite");
+    await expect(sprite).toBeVisible({ timeout: 10_000 });
+    await expect(sprite).toHaveAttribute("alt", "Gengar");
+    await expect(animation.locator("img")).toHaveCount(1);
+    expect(await sprite.evaluate((img) => getComputedStyle(img).filter)).not.toContain("invert");
+  });
+
   test("shows the empty state when nothing can evolve", async ({ page }) => {
     await page.goto("/");
     await page.getByTestId("save-input").setInputFiles(join(FIXTURES, "platinum-none.sav"));
