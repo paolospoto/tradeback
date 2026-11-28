@@ -86,14 +86,8 @@
   animation: toSwap 4.2s ease-in-out forwards;
 }
 
-.revealed .from {
-  animation: none;
-  opacity: 0;
-}
-
-.revealed .to {
+.result {
   animation: reveal 600ms var(--ease) both;
-  opacity: 1;
   filter: drop-shadow(0 20px 30px color-mix(in srgb, var(--color-bg) 70%, transparent));
 }
 

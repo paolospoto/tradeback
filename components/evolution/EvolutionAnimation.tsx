@@ -69,22 +69,38 @@ export default function EvolutionAnimation({ steps, footer }: { steps: Animation
   return (
     <section className={styles.panel} aria-label={text} data-testid="evolution-animation">
       <div className={`${styles.stage} ${revealed ? styles.revealed : ""}`} key={index}>
-        <Image
-          className={`${styles.mon} ${styles.silhouette} ${styles.from}`}
-          src={spriteUrl(step.from)}
-          alt=""
-          width={240}
-          height={240}
-          priority
-        />
-        <Image
-          className={`${styles.mon} ${styles.silhouette} ${styles.to}`}
-          src={spriteUrl(step.to)}
-          alt={revealed ? step.toName : ""}
-          width={240}
-          height={240}
-          priority
-        />
+        {revealed ? (
+          // A new element: WebKit keeps painting the silhouette filter if the same image swaps it out.
+          <Image
+            key="result"
+            className={`${styles.mon} ${styles.result}`}
+            src={spriteUrl(step.to)}
+            alt={step.toName}
+            width={240}
+            height={240}
+            priority
+            data-testid="evolved-sprite"
+          />
+        ) : (
+          <>
+            <Image
+              className={`${styles.mon} ${styles.silhouette} ${styles.from}`}
+              src={spriteUrl(step.from)}
+              alt=""
+              width={240}
+              height={240}
+              priority
+            />
+            <Image
+              className={`${styles.mon} ${styles.silhouette} ${styles.to}`}
+              src={spriteUrl(step.to)}
+              alt=""
+              width={240}
+              height={240}
+              priority
+            />
+          </>
+        )}
         <div className={`${styles.flash} ${stage === "flash" ? styles.flashing : ""}`} />
         {steps.length > 1 ? (
           <span className={styles.counter}>
