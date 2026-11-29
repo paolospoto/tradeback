@@ -19,7 +19,7 @@ evolved. It was made for the Delta emulator on iPhone, but works with any raw sa
 
 Everything runs in your browser. The save file is never uploaded.
 
-![Tradeback with a Platinum save loaded, listing the Pokémon that can evolve](.github/assets/screenshot.png)
+![Tradeback at the end of the evolution animation, with Haunter evolved into Gengar](.github/assets/screenshot.png)
 
 ## Using it with Delta (iPhone)
 
